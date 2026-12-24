@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Data.Matrix.Kronecker
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 
