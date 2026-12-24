@@ -8,7 +8,6 @@
     "AreaLawLocalDimension.firstSites",
     "AreaLawLocalDimension.reducedDensityMatrix",
     "AreaLawLocalDimension.entanglementEntropy",
-    "AreaLawLocalDimension.ProjectionChain",
     "AreaLawLocalDimension.ProjectionChain.entropy"
   ],
   "theorem_names": [

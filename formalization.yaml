@@ -26,9 +26,10 @@ project:
     bound would imply area laws in all dimensions and `(log d)^(2-δ)` would imply a sub-volume law
     in low dimensions).
     `Challenge.lean` defines `splitSpinSites`, `SupportedOn`, `bondSites`, `firstSites`,
-    `reducedDensityMatrix`, `entanglementEntropy`, `ProjectionChain`, and
-    `ProjectionChain.entropy` directly on Mathlib interfaces—all 8 definitions and all 3 headline
-    theorems are explicitly audited in `comparator.json`.
+    `reducedDensityMatrix`, `entanglementEntropy`, the inductive structure `ProjectionChain`, and
+    `ProjectionChain.entropy` directly on Mathlib interfaces—all 7 `def` declarations and all 3
+    headline theorems are explicitly listed in `comparator.json` (which transitively compares
+    `ProjectionChain` and all its fields).
     Scope boundary: the column-fusing discussion for higher dimensions, the exponent window
     `[2, 7/3]` comparing against Anshu–Arad–Gosset (CMP 2022), and comparisons with higher-D area
     law results that exploit intra-column locality (such as Anshu–Arad–Gosset STOC 2022 or the
@@ -233,9 +234,10 @@ automation:
         auditing, and mechanical preflight verification.
   notes: >-
     Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
-    proof, checking that all 8 audited definitions and all 3 headline theorems in Solution.lean
-    match Challenge.lean using only the permitted standard axioms (`propext`, `Classical.choice`,
-    `Quot.sound`). Literature searches and prior-art checks are not verified by Lean's kernel.
+    proof, checking that all 7 audited `def` declarations, the inductive structure
+    `ProjectionChain`, and all 3 headline theorems in Solution.lean match Challenge.lean using
+    only the permitted standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Literature
+    searches and prior-art checks are not verified by Lean's kernel.
 fidelity:
   divergences: >-
     Four modeling and scope details deserve explicit disclosure:
