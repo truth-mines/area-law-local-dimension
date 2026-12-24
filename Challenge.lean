@@ -67,10 +67,12 @@ def SupportedOn {ι : Type*} [Fintype ι] [DecidableEq ι] {d : ι → ℕ}
       (B ⊗ₖ (1 : Matrix (WordOff d X) (WordOff d X) ℂ))
 
 /-- Index bound for the left endpoint of bond `b`. -/
-theorem bondLeft_lt {m : ℕ} (b : Fin (m - 1)) : b.val < m := by omega
+theorem bondLeft_lt {m : ℕ} (b : Fin (m - 1)) : b.val < m :=
+  Nat.lt_of_lt_of_le b.isLt (Nat.sub_le m 1)
 
 /-- Index bound for the right endpoint of bond `b`. -/
-theorem bondRight_lt {m : ℕ} (b : Fin (m - 1)) : b.val + 1 < m := by omega
+theorem bondRight_lt {m : ℕ} (b : Fin (m - 1)) : b.val + 1 < m :=
+  Nat.add_lt_of_lt_sub b.isLt
 
 /-- The two sites of the nearest-neighbour bond between site `b` and site `b + 1`. -/
 def bondSites {m : ℕ} (b : Fin (m - 1)) : Finset (Fin m) :=
