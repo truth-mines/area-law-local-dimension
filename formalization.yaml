@@ -1,0 +1,317 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "The Constant in the One-Dimensional Area Law Is at Least Quadratic in the Logarithm of the Local Dimension"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving that the entanglement entropy of the
+    unique ground state of a gapped, frustration-free, nearest-neighbour one-dimensional quantum
+    spin chain of uniform local dimension `d` can scale as `Ω((log d)^2)` even when every subset
+    of bond projections has spectral gap at least `1 / 4`.
+    Specifically, `exists_chain` proves that for every prime `q > 16` and every integer `n ≥ 1`,
+    there exists a frustration-free nearest-neighbour projection chain (`ProjectionChain`) on
+    `2 * n` sites of uniform local dimension `d = q ^ (4 * n)`, with one orthogonal projection per
+    bond, a unique ground state, and uniform subset spectral gap at least `(1 - 4 / √q) / 3 > 0`
+    for every subset of bonds, whose ground-state von Neumann entanglement entropy across the
+    middle cut equals `n ^ 2 * log q` (in nats) exactly.
+    Specializing to `q = 257` (`exists_entropy_eq_sq`) yields uniform subset spectral gap at least
+    `1 / 4` and exact middle-cut entropy `(log d)^2 / (16 * log 257)`.
+    As an immediate asymptotic consequence (`no_subquadratic_area_law`), for every `δ > 0` and
+    every `K : ℝ` there exists a uniform-dimension frustration-free nearest-neighbour projection
+    chain with uniform subset spectral gap at least `1 / 4` whose ground state has entanglement
+    entropy strictly greater than `K * (log d) ^ (2 - δ)` across some cut.
+    This rules out both published proposals for deducing higher-dimensional area laws or
+    sub-volume laws from improved 1D local-dimension bounds via column fusing: Aharonov, Arad,
+    Landau, and Vazirani (FOCS 2011, Section 1.4, proposing an `O(log d)` 1D bound) and Arad,
+    Landau, and Vazirani (Phys. Rev. B 85, 195145, 2012, Conclusions, noting that a linear `log d`
+    bound would imply area laws in all dimensions and `(log d)^(2-δ)` would imply a sub-volume law
+    in low dimensions).
+    `Challenge.lean` defines `splitSpinSites`, `SupportedOn`, `bondSites`, `firstSites`,
+    `reducedDensityMatrix`, `entanglementEntropy`, `ProjectionChain`, and
+    `ProjectionChain.entropy` directly on Mathlib interfaces—all 8 definitions and all 3 headline
+    theorems are explicitly audited in `comparator.json`.
+    Scope boundary: the column-fusing discussion for higher dimensions, the exponent window
+    `[2, 7/3]` comparing against Anshu–Arad–Gosset (CMP 2022), and comparisons with higher-D area
+    law results that exploit intra-column locality (such as Anshu–Arad–Gosset STOC 2022 or the
+    2D area law formalization `AxiomMath/AreaLaw2D`) are expository context not formalized in Lean.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 26
+    internal modules under `AreaLawLocalDimensionImpl/` with zero `sorry` outside Challenge.lean,
+    zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three
+    standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - quant-ph
+    - math-ph
+  msc2020:
+    - "81P40"
+    - "82B10"
+    - "82B20"
+    - "81Q10"
+    - "68V20"
+sources:
+  - title: "The constant in the one-dimensional area law is at least quadratic in log d (TruthMines/AreaLawLocalDimension)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/e521808c029acb4c43193cf6e4f716e8ee8f94a4/TruthMines/AreaLawLocalDimension"
+    location: "GitHub repository tomato414941/truth-mines, commit e521808c029acb4c43193cf6e4f716e8ee8f94a4 (PR #1213, 2026-12-23)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Upstream Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) proving `exists_chain`, `exists_entropy_eq_sq`, and
+      `no_subquadratic_area_law`. This standalone submission packages its exact 26-module
+      transitive import closure (17 `AreaLawLocalDimension` modules plus 9 `Core` modules) under
+      MIT licensing and exposes a self-contained Mathlib-only `Challenge.lean` specification.
+  - title: "The Constant in the One-Dimensional Area Law Is at Least Quadratic in the Logarithm of the Local Dimension"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/1c7326e90665a1b236118600693d87bac5e93f2f/papers/area-law-local-dimension"
+    location: "Companion LaTeX manuscript in tomato414941/truth-mines, commit 1c7326e90665a1b236118600693d87bac5e93f2f (2026-12-23)"
+    authors:
+      - Toru Tanaka
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion mathematical manuscript prepared alongside the upstream Lean 4 formalization by
+      the same human sponsor and submitter (Toru Tanaka, ORCID 0009-0000-1892-9641).
+  - title: "The 1D Area Law and the Complexity of Quantum States: A Combinatorial Approach"
+    type: paper
+    id: "doi:10.1109/FOCS.2011.91"
+    location: "2011 IEEE 52nd Annual Symposium on Foundations of Computer Science (FOCS), pp. 324-333, Section 1.4 (Open Questions)"
+    authors:
+      - Dorit Aharonov
+      - Itai Arad
+      - Zeph Landau
+      - Umesh Vazirani
+    relationship: background
+    note: >-
+      Section 1.4 discusses improving the 1D area law dependence on the local dimension `d` to
+      `O(log d)` so that column fusing would yield a 2D area law; our theorem rules out this route.
+  - title: "Improved one-dimensional area law for frustration-free systems"
+    type: paper
+    id: "doi:10.1103/PhysRevB.85.195145"
+    location: "Physical Review B 85, 195145 (2012) (arXiv:1111.2970), Eq. (3) and Conclusions"
+    authors:
+      - Itai Arad
+      - Zeph Landau
+      - Umesh Vazirani
+    relationship: background
+    note: >-
+      Proves an improved 1D frustration-free area law and notes in the Conclusions that improving
+      the `log d` dependence to linear would imply area laws in all dimensions while
+      `(log d)^(2-δ)` would imply a sub-volume law in low dimensions; `no_subquadratic_area_law`
+      proves both improvements are impossible already at `J = 1` and uniform subset gap `≥ 1/4`.
+  - title: "An improved 1D area law for frustration-free systems (arXiv preprint)"
+    type: paper
+    id: "arxiv:1111.2970"
+    location: "arXiv:1111.2970v2, Eq. (3) and Conclusions"
+    authors:
+      - Itai Arad
+      - Zeph Landau
+      - Umesh Vazirani
+    relationship: background
+    note: "Preprint version of Arad–Landau–Vazirani (Phys. Rev. B 85, 195145, 2012)."
+  - title: "An area law for one-dimensional quantum systems"
+    type: paper
+    id: "doi:10.1088/1742-5468/2007/08/P08024"
+    location: "Journal of Statistical Mechanics: Theory and Experiment 2007(08), P08024 (arXiv:0705.2024)"
+    authors:
+      - M. B. Hastings
+    relationship: background
+    note: "Original proof of the one-dimensional area law for gapped local Hamiltonians."
+  - title: "An area law and sub-exponential algorithm for 1D systems"
+    type: paper
+    id: "arxiv:1301.1162"
+    location: "arXiv:1301.1162v1 (2013)"
+    authors:
+      - Itai Arad
+      - Alexei Kitaev
+      - Zeph Landau
+      - Umesh Vazirani
+    relationship: background
+    note: "Establishes the `Õ((log d)^3 / ε)` 1D area law for general (including frustrated) gapped chains."
+  - title: "Entanglement Subvolume Law for 2D Frustration-Free Spin Systems"
+    type: paper
+    id: "doi:10.1007/s00220-022-04381-2"
+    location: "Communications in Mathematical Physics 393(2) (2022), 955-988 (arXiv:1905.11337), Theorem 1.1"
+    authors:
+      - Anurag Anshu
+      - Itai Arad
+      - David Gosset
+    relationship: background
+    note: >-
+      Theorem 1.1 specialized to a width-1 chain gives `O(γ^(-5/6) log^(7/3)(d / γ))` for locally
+      gapped frustration-free projection chains, placing the optimal `log d` exponent in `[2, 7/3]`
+      together with our `Ω((log d)^2)` lower bound.
+  - title: "An Area Law for 2D Frustration-Free Spin Systems"
+    type: paper
+    id: "doi:10.1145/3519935.3519962"
+    location: "Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2022), pp. 12-18 (arXiv:2103.02492)"
+    authors:
+      - Anurag Anshu
+      - Itai Arad
+      - David Gosset
+    relationship: background
+    note: >-
+      Proves a `L^(1 + o(1))` 2D frustration-free bound by exploiting locality along the cut
+      (rather than purely 1D local-dimension bounds).
+  - title: "Local Tests of Global Entanglement and a Counterexample to the Generalized Area Law"
+    type: paper
+    id: "doi:10.1109/FOCS.2014.34"
+    location: "2014 IEEE 55th Annual Symposium on Foundations of Computer Science (FOCS), pp. 246-255 (arXiv:1410.0951), Section 4"
+    authors:
+      - Dorit Aharonov
+      - Aram W. Harrow
+      - Zeph Landau
+      - Daniel Nagaj
+      - Mario Szegedy
+      - Umesh Vazirani
+    relationship: background
+    note: >-
+      Gives an `Ω(log d')` lower bound on four particles with two qutrits in the middle and large
+      outer dimension `d'`; our result gives the first superlinear `Ω((log d)^2)` lower bound at
+      uniform constant gap.
+  - title: "Depth-1 expanders on the unitary group and applications"
+    type: paper
+    id: "arxiv:2609.01605"
+    location: "arXiv:2609.01605v1 (2026), Theorem 1.6"
+    authors:
+      - Anurag Anshu
+      - Shankar Balasubramanian
+      - Jonas Haferkamp
+      - Aram W. Harrow
+      - Xinyu Tan
+    relationship: background
+    note: "Recent lower bound in the small-gap, constant-`d` regime (`Ω(γ^(-1/2))`)."
+related_formalizations:
+  - id: "https://github.com/tomato414941/truth-mines/tree/e521808c029acb4c43193cf6e4f716e8ee8f94a4/TruthMines/AreaLawLocalDimension"
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 repository `tomato414941/truth-mines` at commit
+      `e521808c029acb4c43193cf6e4f716e8ee8f94a4` (PR #1213), carrying forward the exact 26-module
+      transitive closure of `TruthMines.AreaLawLocalDimension.Main` into the standalone
+      `AreaLawLocalDimensionImpl` library under MIT licensing.
+  - id: "https://github.com/AxiomMath/AreaLaw2D"
+    relationship: other
+    note: >-
+      Distinct formalization of a two-dimensional area law from a global spectral gap (via
+      different methods that do not rely on 1D column fusing). Listed here solely to clarify the
+      complementarity of scope: our theorem rules out deducing higher-dimensional area/sub-volume
+      laws purely from improved 1D `log d` bounds, without contradicting direct 2D proofs.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of `splitSpinSites`, `SupportedOn`, `bondSites`,
+    `firstSites`, `reducedDensityMatrix`, `entanglementEntropy`, `ProjectionChain`,
+    `ProjectionChain.entropy`, `exists_chain`, `exists_entropy_eq_sq`, and
+    `no_subquadratic_area_law` in `Challenge.lean`, with zero `sorry` outside Challenge.lean, zero
+    `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard
+    Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Out of scope: expository higher-D
+    column-fusing arguments, upper-bound literature comparisons (`[2, 7/3]`), and 2D/3D area law
+    proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof discovery, Lean 4 formalization, and
+        companion manuscript drafting using Anthropic Claude, OpenAI Codex, and Google Gemini (as
+        recorded in tomato414941/truth-mines commits e521808c029acb4c43193cf6e4f716e8ee8f94a4 and
+        1c7326e90665a1b236118600693d87bac5e93f2f); and (2) Antigravity agent sessions on
+        2026-12-24 carrying out standalone MIT packaging, namespace isolation of the 26-module
+        transitive closure, self-contained Mathlib-only `Challenge.lean` and `Solution.lean`
+        bridge authoring, live citation and Palomar Registry catalog checks, deterministic hygiene
+        auditing, and mechanical preflight verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that all 8 audited definitions and all 3 headline theorems in Solution.lean
+    match Challenge.lean using only the permitted standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`). Literature searches and prior-art checks are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four modeling and scope details deserve explicit disclosure:
+    (1) Natural-logarithm entropy convention: `entanglementEntropy` uses `Real.negMulLog`
+    (`-λ * Real.log λ` in nats, with `0 * log 0 = 0`) applied to the eigenvalues of the Hermitian
+    reduced density matrix `reducedDensityMatrix X Ω = Tr_{Xᶜ}(|Ω⟩⟨Ω|)`. Converting to bits
+    rescales both `C.entropy` and `(log d)^2` by the same constant factor `1 / log 2` (or
+    `1 / (log 2)^2` in `(log_2 d)^2`), leaving the quadratic scaling and `no_subquadratic_area_law`
+    unchanged.
+    (2) Uniform subset spectral gap condition: `ProjectionChain.gap` requires that for every
+    subset `S : Finset (Fin (m - 1))` of bonds, every nonzero eigenvalue `μ` of `∑ b ∈ S, h b`
+    satisfies `γ ≤ μ`. This is strictly stronger than a global gap (take `S = Finset.univ`) and
+    also stronger than a contiguous-interval local gap, so a counterexample satisfying
+    `ProjectionChain.gap` rules out subquadratic `log d` bounds under all three gap hypotheses.
+    (3) Chain length grows with `d`: in `exists_chain`, the chain has `2 * n` sites of uniform
+    dimension `d = q ^ (4 * n)`, so `m = 2 * n = log d / (2 * log q)` grows logarithmically with
+    `d`. This is standard for a 1D area law (which asserts a bound independent of chain length `m`
+    as a function of `d` and `γ`).
+    (4) Expository context and prior-art boundary: the column-fusing consequence for higher
+    dimensions and the comparison with upper bounds (`[2, 7/3]`) are expository and not formalized
+    in Lean. Live queries against `https://data.palomar-registry.org/api/v1/results` on 2026-12-24
+    across 4,362 entries / 3,312 projects found zero existing Palomar entries on 1D area-law
+    local-dimension lower bounds; exhaustive verification of global priority across all published
+    or unpublished literature is not claimed.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: AreaLawLocalDimension
+  statements:
+    - source: "Canonical bipartite splitting of a spin basis word into sites in X and outside X"
+      lean: "AreaLawLocalDimension.splitSpinSites"
+      module: Challenge
+      status: definition
+    - source: "Exact tensor-factor support B ⊗ I on a subset X of sites"
+      lean: "AreaLawLocalDimension.SupportedOn"
+      module: Challenge
+      status: definition
+    - source: "Two-site support {b, b+1} of nearest-neighbour bond b"
+      lean: "AreaLawLocalDimension.bondSites"
+      module: Challenge
+      status: definition
+    - source: "First k sites of an m-site chain"
+      lean: "AreaLawLocalDimension.firstSites"
+      module: Challenge
+      status: definition
+    - source: "Reduced density matrix Tr_{X^c}(|Ω><Ω|) on subsystem X"
+      lean: "AreaLawLocalDimension.reducedDensityMatrix"
+      module: Challenge
+      status: definition
+    - source: "Von Neumann entanglement entropy (in nats) of a state across subsystem X"
+      lean: "AreaLawLocalDimension.entanglementEntropy"
+      module: Challenge
+      status: definition
+    - source: "Frustration-free nearest-neighbour projection chain with unique ground state and uniform subset gap γ"
+      lean: "AreaLawLocalDimension.ProjectionChain"
+      module: Challenge
+      status: definition
+    - source: "Ground-state entanglement entropy of a ProjectionChain across the cut after k sites"
+      lean: "AreaLawLocalDimension.ProjectionChain.entropy"
+      module: Challenge
+      status: definition
+    - source: "Main Theorem (Part 1): prime-parameterized chain on 2n sites of dimension q^(4n) with subset gap ≥ (1 - 4/√q)/3 and middle-cut entropy n^2 log q"
+      lean: "AreaLawLocalDimension.exists_chain"
+      module: Challenge
+      status: proved
+    - source: "Main Theorem (Part 2): q = 257 specialization with subset gap ≥ 1/4 and middle-cut entropy (log d)^2 / (16 log 257)"
+      lean: "AreaLawLocalDimension.exists_entropy_eq_sq"
+      module: Challenge
+      status: proved
+    - source: "Main Theorem (Part 3): no O((log d)^(2-δ)) area law holds at uniform subset gap ≥ 1/4"
+      lean: "AreaLawLocalDimension.no_subquadratic_area_law"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorems": [
+    "AreaLawLocalDimension.splitSpinSites",
+    "AreaLawLocalDimension.SupportedOn",
+    "AreaLawLocalDimension.bondSites",
+    "AreaLawLocalDimension.firstSites",
+    "AreaLawLocalDimension.reducedDensityMatrix",
+    "AreaLawLocalDimension.entanglementEntropy",
+    "AreaLawLocalDimension.ProjectionChain",
+    "AreaLawLocalDimension.ProjectionChain.entropy",
+    "AreaLawLocalDimension.exists_chain",
+    "AreaLawLocalDimension.exists_entropy_eq_sq",
+    "AreaLawLocalDimension.no_subquadratic_area_law"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,23 @@
+{
+  "title": "The Constant in the One-Dimensional Area Law Is at Least Quadratic in the Logarithm of the Local Dimension",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving that the entanglement entropy of the unique ground state of a gapped, frustration-free, nearest-neighbour 1D quantum spin chain of uniform local dimension d can scale as Omega((log d)^2) with uniform subset spectral gap at least 1/4, ruling out the O(log d) and O((log d)^(2-delta)) local-dimension improvement routes discussed by Aharonov-Arad-Landau-Vazirani (FOCS 2011) and Arad-Landau-Vazirani (Phys. Rev. B 85, 195145, 2012).",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "quantum spin chain",
+    "one-dimensional area law",
+    "local dimension",
+    "frustration-free Hamiltonian",
+    "spectral gap",
+    "entanglement entropy",
+    "formal verification"
+  ]
+}
