@@ -96,10 +96,14 @@ structure ProjectionChain {m : ℕ} (d : Fin m → ℕ) (γ : ℝ) where
   gap : ∀ (S : Finset (Fin (m - 1))) (μ : ℝ) (ψ : SpinWord d → ℂ), ψ ≠ 0 →
     (∑ b ∈ S, h b) *ᵥ ψ = (μ : ℂ) • ψ → μ = 0 ∨ γ ≤ μ
 
+namespace ProjectionChain
+
 /-- Entanglement entropy (in nats) of the ground state across the cut after the first `k` sites. -/
-noncomputable def ProjectionChain.entropy {m : ℕ} {d : Fin m → ℕ} {γ : ℝ}
+noncomputable def entropy {m : ℕ} {d : Fin m → ℕ} {γ : ℝ}
     (C : ProjectionChain d γ) (k : ℕ) : ℝ :=
   entanglementEntropy (firstSites m k) C.ground
+
+end ProjectionChain
 
 end AreaLawLocalDimension
 
