@@ -243,10 +243,10 @@ fidelity:
     Four modeling and scope details deserve explicit disclosure:
     (1) Natural-logarithm entropy convention: `entanglementEntropy` uses `Real.negMulLog`
     (`-λ * Real.log λ` in nats, with `0 * log 0 = 0`) applied to the eigenvalues of the Hermitian
-    reduced density matrix `reducedDensityMatrix X Ω = Tr_{Xᶜ}(|Ω⟩⟨Ω|)`. Converting to bits
-    rescales both `C.entropy` and `(log d)^2` by the same constant factor `1 / log 2` (or
-    `1 / (log 2)^2` in `(log_2 d)^2`), leaving the quadratic scaling and `no_subquadratic_area_law`
-    unchanged.
+    reduced density matrix `reducedDensityMatrix X Ω = Tr_{Xᶜ}(|Ω⟩⟨Ω|)`. In bits, entropy equals
+    `C.entropy / ln 2` whereas `(log_2 d)^2 = (ln d)^2 / (ln 2)^2`; for `q = 257` the exact
+    middle-cut entropy in bits is therefore `(log_2 d)^2 / (16 * log_2 257)`, leaving the
+    quadratic scaling and `no_subquadratic_area_law` unchanged.
     (2) Uniform subset spectral gap condition: `ProjectionChain.gap` requires that for every
     subset `S : Finset (Fin (m - 1))` of bonds, every nonzero eigenvalue `μ` of `∑ b ∈ S, h b`
     satisfies `γ ≤ μ`. This is strictly stronger than a global gap (take `S = Finset.univ`) and

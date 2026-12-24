@@ -78,10 +78,12 @@ shared `Core` modules):
    cancel the nonlocal defect scalar and make every active move strictly 1-site or 2-site local.
 3. **Projections and uniform subset gap** (`Averages.lean`, `Projections.lean`, `Gap.lean`):
    Averaging over each move group yields orthogonal projections `P phase i` indexed by `Term n`
-   (`bond`, `left`, `right`). Non-commuting pairs form finite-field Heisenberg pairs with overlap
-   $q^{-1}$ on the orthogonal complement of the commutator-fixed subspace, and each term has at
-   most $4$ non-commuting partners (`Term.Adj`), yielding the quadratic gap bound
-   $H_T^2 \ge (1 - 4/\sqrt{q}) H_T$ (`sum_gap`) for every subset $T$ of terms.
+   (`bond`, `left`, `right`). Non-commuting pairs form finite-field Heisenberg pairs whose averaged
+   projections satisfy the compression identity $P_i P_j P_i = q^{-1} P_i$ on the orthogonal
+   complement of the commutator-fixed subspace (so $q^{-1}$ is the squared overlap, yielding a
+   $q^{-1/2}$ estimate on the cross terms of the complementary projections $1 - P_i$). Because
+   each term has at most $4$ non-commuting partners (`Term.Adj`), summing over any subset $T$ of
+   terms gives the quadratic gap bound $H_T^2 \ge (1 - 4/\sqrt{q}) H_T$ (`sum_gap`).
 4. **Unique ground state** (`Kernel.lean`): Commutators of shears and boundary translations
    generate all allowed translations of $U, V, Y$. After removing the gauge phase, any common fixed
    vector is forced to vanish wherever $E \ne 0$ (by comparing two translation orders of $V$ and
