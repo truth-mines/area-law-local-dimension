@@ -70,7 +70,9 @@ def reducedDensityMatrix {m : ℕ} {d : Fin m → ℕ} (X : Finset (Fin m)) (Ω 
 theorem isHermitian_reducedDensityMatrix {m : ℕ} {d : Fin m → ℕ} (X : Finset (Fin m))
     (Ω : SpinWord d → ℂ) : (reducedDensityMatrix X Ω).IsHermitian := by
   ext a₁ a₂
-  simp [reducedDensityMatrix, Matrix.conjTranspose_apply, mul_comm]
+  simp only [Matrix.conjTranspose_apply, reducedDensityMatrix, Matrix.of_apply, map_sum,
+    star_mul', star_star]
+  exact Finset.sum_congr rfl fun b _ => mul_comm _ _
 
 /-- Von Neumann entanglement entropy (in nats) of `Ω` between the sites in `X` and their complement,
 defined as `∑ i, -λ_i log λ_i` over the eigenvalues `λ_i` of `reducedDensityMatrix X Ω`. -/
