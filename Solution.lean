@@ -69,8 +69,9 @@ def reducedDensityMatrix {m : ℕ} {d : Fin m → ℕ} (X : Finset (Fin m)) (Ω 
 /-- The reduced density matrix `Tr_{Xᶜ}(|Ω⟩⟨Ω|)` is Hermitian. -/
 theorem isHermitian_reducedDensityMatrix {m : ℕ} {d : Fin m → ℕ} (X : Finset (Fin m))
     (Ω : SpinWord d → ℂ) : (reducedDensityMatrix X Ω).IsHermitian := by
+  rw [Matrix.IsHermitian]
   ext a₁ a₂
-  simp only [Matrix.conjTranspose_apply, reducedDensityMatrix, Matrix.of_apply, map_sum,
+  simp only [Matrix.conjTranspose_apply, reducedDensityMatrix, Matrix.of_apply, star_sum,
     star_mul', star_star]
   exact Finset.sum_congr rfl fun b _ => mul_comm _ _
 
