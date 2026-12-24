@@ -1,7 +1,7 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorems": [
+  "definition_names": [
     "AreaLawLocalDimension.splitSpinSites",
     "AreaLawLocalDimension.SupportedOn",
     "AreaLawLocalDimension.bondSites",
@@ -9,7 +9,9 @@
     "AreaLawLocalDimension.reducedDensityMatrix",
     "AreaLawLocalDimension.entanglementEntropy",
     "AreaLawLocalDimension.ProjectionChain",
-    "AreaLawLocalDimension.ProjectionChain.entropy",
+    "AreaLawLocalDimension.ProjectionChain.entropy"
+  ],
+  "theorem_names": [
     "AreaLawLocalDimension.exists_chain",
     "AreaLawLocalDimension.exists_entropy_eq_sq",
     "AreaLawLocalDimension.no_subquadratic_area_law"
