@@ -135,17 +135,8 @@ private theorem toChallengeChain_entropy {m : ℕ} {d : Fin m → ℕ} {γ : ℝ
     (ψ := fun p => C.ground ((splitSpinSites d X).symm p))
     ((Equiv.sum_comp (splitSpinSites d X).symm
       fun x => ‖C.ground x‖ ^ 2).trans C.norm_ground)).marginalLeft
-  have hmat : ρ.mat = reducedDensityMatrix X C.ground := by
-    ext a₁ a₂
-    rfl
   change entanglementEntropy X C.ground = ρ.vonNeumannEntropy
   rw [AreaLawLocalDimensionImpl.Core.InformationTheory.Quantum.DensityMatrix.vonNeumannEntropy_eq_sum_negMulLog]
-  unfold entanglementEntropy
-  refine Finset.sum_congr rfl fun i _ => ?_
-  congr 1
-  generalize isHermitian_reducedDensityMatrix X C.ground = hA
-  generalize ρ.isHermitian = hB
-  cases hmat
   rfl
 
 public theorem exists_chain (q : ℕ) [Fact q.Prime] (hq : 16 < q) {n : ℕ} (hn : 0 < n) :
