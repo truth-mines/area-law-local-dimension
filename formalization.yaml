@@ -173,8 +173,8 @@ sources:
     relationship: background
     note: >-
       Gives an `Ω(log d')` lower bound on four particles with two qutrits in the middle and large
-      outer dimension `d'`; our result gives the first superlinear `Ω((log d)^2)` lower bound at
-      uniform constant gap.
+      outer dimension `d'`; by contrast, our construction achieves quadratic `Ω((log d)^2)` scaling
+      at uniform constant subset gap `≥ 1/4` across uniform-dimension chains.
   - title: "Depth-1 expanders on the unitary group and applications"
     type: paper
     id: "arxiv:2609.01605"
