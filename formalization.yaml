@@ -205,14 +205,17 @@ related_formalizations:
       laws purely from improved 1D `log d` bounds, without contradicting direct 2D proofs.
 status:
   scope: >-
-    Complete sorry-free Lean 4.35.0 formalization of `splitSpinSites`, `SupportedOn`, `bondSites`,
+    `Challenge.lean` declares the audited definitions (`splitSpinSites`, `SupportedOn`, `bondSites`,
     `firstSites`, `reducedDensityMatrix`, `entanglementEntropy`, `ProjectionChain`,
-    `ProjectionChain.entropy`, `exists_chain`, `exists_entropy_eq_sq`, and
-    `no_subquadratic_area_law` in `Challenge.lean`, with zero `sorry` outside Challenge.lean, zero
-    `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard
-    Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Out of scope: expository higher-D
-    column-fusing arguments, upper-bound literature comparisons (`[2, 7/3]`), and 2D/3D area law
-    proofs.
+    `ProjectionChain.entropy`) and states the three headline theorems (`exists_chain`,
+    `exists_entropy_eq_sq`, `no_subquadratic_area_law`) with deliberate `sorry` placeholders on the
+    theorem statements as required by the Comparator challenge/solution format. The verified
+    `Solution.lean` development (together with the 26 internal modules under
+    `AreaLawLocalDimensionImpl/`) proves all three headline theorems with zero `sorry`
+    (`sorry_count: 0` refers to the verified `Solution` development), zero `native_decide`, zero
+    `_private` constants in `Challenge.lean`, and strictly the three standard Lean axioms
+    (`propext`, `Classical.choice`, `Quot.sound`). Out of scope: expository higher-D column-fusing
+    arguments, upper-bound literature comparisons (`[2, 7/3]`), and 2D/3D area law proofs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

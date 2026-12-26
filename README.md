@@ -28,10 +28,12 @@ reduced density matrix `reducedDensityMatrix (firstSites m k) C.ground`.
 | `AreaLawLocalDimension.exists_entropy_eq_sq` | Specializing to $q = 257$ gives uniform subset spectral gap at least $1/4$ and exact middle-cut entropy $(\log d)^2 / (16 \log 257)$ for $d = 257^{4n}$. |
 | `AreaLawLocalDimension.no_subquadratic_area_law` | For every $\delta > 0$ and every $K \in \mathbb{R}$, there exist $m, d, k$ and a `ProjectionChain` of uniform dimension $d$ with uniform subset spectral gap at least $1/4$ such that $K (\log d)^{2 - \delta} < C.\text{entropy}\; k$. |
 
-Because `ProjectionChain.gap` bounds every subset $S$ of bonds, these chains simultaneously
-satisfy the global gap hypothesis ($S = \text{all bonds}$), the contiguous-interval local gap
-hypothesis, and the all-subsets local gap hypothesis with $\gamma \ge 1/4$ and operator norm
-$\|h_b\| \le 1$.
+Because `ProjectionChain.gap` bounds every subset $S$ of bonds, each chain simultaneously
+satisfies the global gap hypothesis ($S = \text{all bonds}$), the contiguous-interval local gap
+hypothesis, and the all-subsets local gap hypothesis at the uniform subset gap bound $\gamma$
+specified for its family—namely $\gamma = (1 - 4/\sqrt{q})/3$ in `exists_chain` for primes
+$q > 16$, and $\gamma = 1/4$ in the $q = 257$ specialization (`exists_entropy_eq_sq` and
+`no_subquadratic_area_law`)—with operator norm $\|h_b\| \le 1$.
 
 ## Problem Answered and Literature Context
 
@@ -116,7 +118,8 @@ lake build Challenge Solution
 ```
 
 All three headline theorems in `Solution.lean` depend only on Lean's three standard axioms
-(`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry` outside `Challenge.lean`, zero
+(`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry` in the verified `Solution`
+development (`Challenge.lean` contains only the deliberate Comparator theorem placeholders), zero
 `native_decide`, and zero `_private` constants in `Challenge.lean`.
 
 ## Provenance and License
